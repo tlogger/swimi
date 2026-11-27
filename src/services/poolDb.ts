@@ -254,7 +254,9 @@ export async function loadAllPoolsFromDb(forceRefresh = false): Promise<Swimming
 export const loadAllPoolsWithDbSync = loadAllPoolsFromDb;
 
 /**
- * 2. 수영장 정보 수정 내용 중앙 클라우드 DB(Supabase)에 직접 저장
+ * 2. 수영장 정보 수정 내용 중앙 클라우드 DB(Supabase/PostgREST)에 저장
+ * - 프로덕션: Vercel Serverless API(/api/pools POST) 경유 (service_role)
+ * - 로컬 vite dev 등 /api/pools 미지원 시 직접 Supabase 호출 폴백
  */
 export async function savePoolToDb(
   pool: SwimmingPool,
@@ -266,13 +268,62 @@ export async function savePoolToDb(
     updatedBy: userId,
   };
 
-  const client = getSupabase();
   const row = mapPoolToDbRow(updatedPool, userId);
-  const { data, error } = await client
+
+  // 1) Vercel Serverless API 프록시 우선 호출
+  if (typeof window !== 'undefined') {
+    let shouldFallback = false;
+    try {
+      const res = await fetch('/api/pools', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(row),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const saved = data ? mapRowToSwimmingPool(data) : updatedPool;
+        upsertCachedPool(saved);
+        return saved;
+      }
+      if (res.status === 404 || res.status === 405) {
+        shouldFallback = true;
+      } else {
+        const errBody = await res.text().catch(() => '');
+        throw new Error(`수영장 저장 API 오류 (${res.status}): ${errBody}`);
+      }
+    } catch (err) {
+      if (!shouldFallback) {
+        // 네트워크 단절 또는 API가 명시적 오류를 반환한 경우 로컬 vite dev 외에는 그대로 에러 전파
+        if (!(err instanceof TypeError)) {
+          console.error('API /api/pools 저장 실패:', err);
+          throw err;
+        }
+        shouldFallback = true;
+      }
+    }
+
+    if (!shouldFallback) {
+      throw new Error('수영장 저장에 실패했습니다.');
+    }
+  }
+
+  // 2) 로컬 개발 환경 폴백: Supabase 직접 upsert
+  const client = getSupabase();
+  let { data, error } = await client
     .from('swimi_pools')
     .upsert(row, { onConflict: 'id' })
     .select()
     .single();
+
+  if (error && error.code === '23503' && row.updated_by) {
+    const retry = await client
+      .from('swimi_pools')
+      .upsert({ ...row, updated_by: null }, { onConflict: 'id' })
+      .select()
+      .single();
+    data = retry.data;
+    error = retry.error;
+  }
 
   if (error) {
     console.error('Supabase swimi_pools 저장 실패:', error.message);
@@ -286,17 +337,68 @@ export async function savePoolToDb(
 
 /**
  * 2-1. 수영장 클라우드 DB 삭제 처리 (소프트 딜리트 is_deleted: true)
+ * - 프로덕션: Vercel Serverless API(/api/pools DELETE) 경유 (service_role)
+ * - 로컬 vite dev 등 /api/pools 미지원 시 직접 Supabase 호출 폴백
  */
 export async function deletePoolFromDb(poolId: string, userId?: string): Promise<boolean> {
+  const validUserId = isValidUuid(userId) ? userId : null;
+
+  // 1) Vercel Serverless API 프록시 우선 호출
+  if (typeof window !== 'undefined') {
+    let shouldFallback = false;
+    try {
+      const res = await fetch(`/api/pools?id=${encodeURIComponent(poolId)}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: poolId, updated_by: validUserId }),
+      });
+      if (res.ok) {
+        removeCachedPool(poolId);
+        return true;
+      }
+      if (res.status === 404 || res.status === 405) {
+        shouldFallback = true;
+      } else {
+        const errBody = await res.text().catch(() => '');
+        throw new Error(`수영장 삭제 API 오류 (${res.status}): ${errBody}`);
+      }
+    } catch (err) {
+      if (!shouldFallback) {
+        if (!(err instanceof TypeError)) {
+          console.error('API /api/pools 삭제 실패:', err);
+          throw err;
+        }
+        shouldFallback = true;
+      }
+    }
+
+    if (!shouldFallback) {
+      throw new Error('수영장 삭제에 실패했습니다.');
+    }
+  }
+
+  // 2) 로컬 개발 환경 폴백: Supabase 직접 update
   const client = getSupabase();
-  const { error } = await client
+  let { error } = await client
     .from('swimi_pools')
     .update({
       is_deleted: true,
-      updated_by: isValidUuid(userId) ? userId : null,
+      updated_by: validUserId,
       updated_at: new Date().toISOString(),
     })
     .eq('id', poolId);
+
+  if (error && error.code === '23503' && validUserId) {
+    const retry = await client
+      .from('swimi_pools')
+      .update({
+        is_deleted: true,
+        updated_by: null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', poolId);
+    error = retry.error;
+  }
 
   if (error) {
     console.error('Supabase swimi_pools 삭제(is_deleted) 실패:', error.message);

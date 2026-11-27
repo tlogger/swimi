@@ -203,16 +203,11 @@ export const App: React.FC = () => {
 
   // 9-1. 잘못된 수영장 클라우드 DB 삭제 핸들러 (is_deleted: true)
   const handleDeletePool = async (poolId: string) => {
-    try {
-      await deletePoolFromDb(poolId, currentUser?.id);
-      setPools((prev) => prev.filter((p) => p.id !== poolId));
-      setSelectedPool((prev) => (prev?.id === poolId ? null : prev));
-      setEditingPool(null);
-      alert('수영장이 클라우드 DB에서 정상적으로 삭제되었습니다.');
-    } catch (err) {
-      console.error('수영장 삭제 실패:', err);
-      alert('수영장 삭제 중 오류가 발생했습니다.');
-    }
+    await deletePoolFromDb(poolId, currentUser?.id);
+    setPools((prev) => prev.filter((p) => p.id !== poolId));
+    setSelectedPool((prev) => (prev?.id === poolId ? null : prev));
+    setEditingPool(null);
+    alert('수영장이 클라우드 DB에서 정상적으로 삭제되었습니다.');
   };
 
   // 1분마다 실시간 시각 갱신
