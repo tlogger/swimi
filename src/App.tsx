@@ -18,6 +18,7 @@ import {
 import {
   getCurrentUser,
   handleOAuthCallback,
+  syncUserAccountToDb,
 } from './services/authService';
 import { HeaderSearch } from './components/HeaderSearch';
 import { FilterModal, DayTypeOption } from './components/FilterModal';
@@ -60,11 +61,31 @@ export const App: React.FC = () => {
   const [isAuthOpen, setIsAuthOpen] = useState<boolean>(false);
   const [editingPool, setEditingPool] = useState<SwimmingPool | null>(null);
 
-  // 2. OAuth 리다이렉트 콜백 처리 및 초기 유저 로드
+  // 2. OAuth 리다이렉트 콜백 처리 및 기존 로컬 세션 DB 자동 동기화
   useEffect(() => {
     handleOAuthCallback().then((oauthUser) => {
       if (oauthUser) {
         setCurrentUser(oauthUser);
+        return;
+      }
+      const existing = getCurrentUser();
+      if (existing && existing.provider && existing.provider_user_id) {
+        syncUserAccountToDb({
+          provider: existing.provider,
+          provider_user_id: existing.provider_user_id,
+          email: existing.email,
+          name: existing.name,
+          profile_image: existing.profile_image,
+          access_token: existing.access_token,
+        })
+          .then((synced) => {
+            if (synced.id !== existing.id) {
+              setCurrentUser(synced);
+            }
+          })
+          .catch((err) => {
+            console.warn('기존 세션 DB 동기화 알림:', err);
+          });
       }
     });
   }, []);
@@ -180,8 +201,32 @@ export const App: React.FC = () => {
       setIsAuthOpen(true);
       return;
     }
-    const updated = await toggleFavoriteInDb(currentUser.id, poolId, interactions);
-    setInteractions(updated);
+    try {
+      const updated = await toggleFavoriteInDb(currentUser.id, poolId, interactions);
+      setInteractions(updated);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('23503') && currentUser.provider && currentUser.provider_user_id) {
+        try {
+          const synced = await syncUserAccountToDb({
+            provider: currentUser.provider,
+            provider_user_id: currentUser.provider_user_id,
+            email: currentUser.email,
+            name: currentUser.name,
+            profile_image: currentUser.profile_image,
+            access_token: currentUser.access_token,
+          });
+          setCurrentUser(synced);
+          const retried = await toggleFavoriteInDb(synced.id, poolId, interactions);
+          setInteractions(retried);
+          return;
+        } catch (retryErr) {
+          console.error('즐겨찾기 재시도 실패:', retryErr);
+        }
+      }
+      console.error('즐겨찾기 변경 실패:', err);
+      alert('즐겨찾기 저장 중 오류가 발생했습니다.');
+    }
   };
 
   // 8. 도장깨기(체크인) 토글 핸들러
@@ -190,8 +235,32 @@ export const App: React.FC = () => {
       setIsAuthOpen(true);
       return;
     }
-    const updated = await toggleCheckInInDb(currentUser.id, poolId, interactions);
-    setInteractions(updated);
+    try {
+      const updated = await toggleCheckInInDb(currentUser.id, poolId, interactions);
+      setInteractions(updated);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('23503') && currentUser.provider && currentUser.provider_user_id) {
+        try {
+          const synced = await syncUserAccountToDb({
+            provider: currentUser.provider,
+            provider_user_id: currentUser.provider_user_id,
+            email: currentUser.email,
+            name: currentUser.name,
+            profile_image: currentUser.profile_image,
+            access_token: currentUser.access_token,
+          });
+          setCurrentUser(synced);
+          const retried = await toggleCheckInInDb(synced.id, poolId, interactions);
+          setInteractions(retried);
+          return;
+        } catch (retryErr) {
+          console.error('방문 기록 재시도 실패:', retryErr);
+        }
+      }
+      console.error('방문 기록 변경 실패:', err);
+      alert('방문 기록 저장 중 오류가 발생했습니다.');
+    }
   };
 
   // 9. 수영장 정보 DB 수정 및 저장 핸들러

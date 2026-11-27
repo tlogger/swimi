@@ -176,16 +176,40 @@ export async function syncUserAccountToDb(account: {
   };
 
   try {
-    const { data, error } = await client
-      .from('user_accounts')
-      .upsert(dbRecord, { onConflict: 'provider,provider_user_id' })
-      .select()
-      .single();
+    let syncedViaApi = false;
+    if (typeof window !== 'undefined') {
+      try {
+        const res = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dbRecord),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.id) {
+            savedAccount = data as UserAccount;
+            syncedViaApi = true;
+          }
+        } else if (res.status !== 404 && res.status !== 405) {
+          console.warn('user_accounts API 연동 알림:', res.status, await res.text().catch(() => ''));
+        }
+      } catch (apiErr) {
+        console.warn('user_accounts API 호출 실패 (직접 연동 폴백):', apiErr);
+      }
+    }
 
-    if (!error && data) {
-      savedAccount = data as UserAccount;
-    } else if (error) {
-      console.warn('user_accounts Supabase 연동 알림 (로컬 세션으로 작동):', error.message);
+    if (!syncedViaApi) {
+      const { data, error } = await client
+        .from('user_accounts')
+        .upsert(dbRecord, { onConflict: 'provider,provider_user_id' })
+        .select()
+        .single();
+
+      if (!error && data) {
+        savedAccount = data as UserAccount;
+      } else if (error) {
+        console.warn('user_accounts Supabase 연동 알림 (로컬 세션으로 작동):', error.message);
+      }
     }
   } catch (err) {
     console.warn('Supabase 유저 연동 실패 (오프라인 모드):', err);

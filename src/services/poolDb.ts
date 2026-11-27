@@ -409,10 +409,97 @@ export async function deletePoolFromDb(poolId: string, userId?: string): Promise
   return true;
 }
 
+function mapInteractionRows(rows: Record<string, any>[]): UserInteractionsMap {
+  const interactionsMap: UserInteractionsMap = {};
+  rows.forEach((row) => {
+    interactionsMap[row.pool_id] = {
+      isFavorite: Boolean(row.is_favorite),
+      isVisited: Boolean(row.is_visited),
+      visitedAt: row.visited_at,
+      visitCount: row.visit_count || (row.is_visited ? 1 : 0),
+      memo: row.memo || null,
+    };
+  });
+  return interactionsMap;
+}
+
+async function upsertInteractionRow(row: {
+  user_id: string;
+  pool_id: string;
+  is_favorite: boolean;
+  is_visited: boolean;
+  visited_at: string | null;
+  visit_count: number;
+  memo: string | null;
+  updated_at: string;
+}): Promise<void> {
+  // 1) Vercel Serverless API 프록시 우선 호출
+  if (typeof window !== 'undefined') {
+    let shouldFallback = false;
+    try {
+      const res = await fetch('/api/interactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(row),
+      });
+      if (res.ok) {
+        return;
+      }
+      if (res.status === 404 || res.status === 405) {
+        shouldFallback = true;
+      } else {
+        const errBody = await res.text().catch(() => '');
+        throw new Error(`상호작용 저장 API 오류 (${res.status}): ${errBody}`);
+      }
+    } catch (err) {
+      if (!shouldFallback) {
+        if (!(err instanceof TypeError)) {
+          console.error('API /api/interactions 저장 실패:', err);
+          throw err;
+        }
+        shouldFallback = true;
+      }
+    }
+    if (!shouldFallback) {
+      throw new Error('상호작용 저장에 실패했습니다.');
+    }
+  }
+
+  // 2) 로컬 개발 환경 폴백: Supabase 직접 upsert
+  const client = getSupabase();
+  const { error } = await client
+    .from('swimi_user_interactions')
+    .upsert(row, { onConflict: 'user_id,pool_id' });
+
+  if (error) {
+    console.error('Supabase 상호작용 저장 실패:', error.message);
+    throw error;
+  }
+}
+
 /**
- * 3. 사용자별 전체 도장깨기(체크인) & 즐겨찾기 상태 클라우드 DB에서 직접 로드
+ * 3. 사용자별 전체 도장깨기(체크인) & 즐겨찾기 상태 클라우드 DB에서 로드
  */
 export async function loadUserInteractions(userId: string): Promise<UserInteractionsMap> {
+  if (typeof window !== 'undefined') {
+    try {
+      const res = await fetch(`/api/interactions?userId=${encodeURIComponent(userId)}`);
+      if (res.ok) {
+        const rows = (await res.json()) as Record<string, any>[];
+        return mapInteractionRows(Array.isArray(rows) ? rows : []);
+      }
+      if (res.status !== 404 && res.status !== 405) {
+        const errBody = await res.text().catch(() => '');
+        throw new Error(`상호작용 로드 API 오류 (${res.status}): ${errBody}`);
+      }
+    } catch (err) {
+      if (!(err instanceof TypeError)) {
+        console.error('API /api/interactions 로드 실패:', err);
+        throw err;
+      }
+    }
+  }
+
   const client = getSupabase();
   const { data, error } = await client
     .from('swimi_user_interactions')
@@ -424,24 +511,11 @@ export async function loadUserInteractions(userId: string): Promise<UserInteract
     throw error;
   }
 
-  const interactionsMap: UserInteractionsMap = {};
-  if (data) {
-    data.forEach((row) => {
-      interactionsMap[row.pool_id] = {
-        isFavorite: Boolean(row.is_favorite),
-        isVisited: Boolean(row.is_visited),
-        visitedAt: row.visited_at,
-        visitCount: row.visit_count || (row.is_visited ? 1 : 0),
-        memo: row.memo || null,
-      };
-    });
-  }
-
-  return interactionsMap;
+  return mapInteractionRows(data || []);
 }
 
 /**
- * 4. 즐겨찾기 (내가 가고 싶은 곳) 토글 (클라우드 DB에 직접 저장)
+ * 4. 즐겨찾기 (내가 가고 싶은 곳) 토글 (클라우드 DB에 저장)
  */
 export async function toggleFavoriteInDb(
   userId: string,
@@ -467,32 +541,22 @@ export async function toggleFavoriteInDb(
     [poolId]: updatedState,
   };
 
-  const client = getSupabase();
-  const now = new Date().toISOString();
-  const { error } = await client.from('swimi_user_interactions').upsert(
-    {
-      user_id: userId,
-      pool_id: poolId,
-      is_favorite: nextFavorite,
-      is_visited: updatedState.isVisited,
-      visited_at: updatedState.visitedAt,
-      visit_count: updatedState.visitCount,
-      memo: updatedState.memo,
-      updated_at: now,
-    },
-    { onConflict: 'user_id,pool_id' }
-  );
-
-  if (error) {
-    console.error('Supabase 즐겨찾기 저장 실패:', error.message);
-    throw error;
-  }
+  await upsertInteractionRow({
+    user_id: userId,
+    pool_id: poolId,
+    is_favorite: nextFavorite,
+    is_visited: updatedState.isVisited,
+    visited_at: updatedState.visitedAt ?? null,
+    visit_count: updatedState.visitCount,
+    memo: updatedState.memo ?? null,
+    updated_at: new Date().toISOString(),
+  });
 
   return newMap;
 }
 
 /**
- * 5. 체크인 / 도장깨기 (내가 방문한 적이 있음) 토글 (클라우드 DB에 직접 저장)
+ * 5. 체크인 / 도장깨기 (내가 방문한 적이 있음) 토글 (클라우드 DB에 저장)
  */
 export async function toggleCheckInInDb(
   userId: string,
@@ -526,25 +590,16 @@ export async function toggleCheckInInDb(
     [poolId]: updatedState,
   };
 
-  const client = getSupabase();
-  const { error } = await client.from('swimi_user_interactions').upsert(
-    {
-      user_id: userId,
-      pool_id: poolId,
-      is_favorite: updatedState.isFavorite,
-      is_visited: nextVisited,
-      visited_at: nextVisitedAt,
-      visit_count: nextCount,
-      memo: updatedState.memo,
-      updated_at: now,
-    },
-    { onConflict: 'user_id,pool_id' }
-  );
-
-  if (error) {
-    console.error('Supabase 체크인(도장깨기) 저장 실패:', error.message);
-    throw error;
-  }
+  await upsertInteractionRow({
+    user_id: userId,
+    pool_id: poolId,
+    is_favorite: updatedState.isFavorite,
+    is_visited: nextVisited,
+    visited_at: nextVisitedAt ?? null,
+    visit_count: nextCount,
+    memo: updatedState.memo ?? null,
+    updated_at: now,
+  });
 
   return newMap;
 }
