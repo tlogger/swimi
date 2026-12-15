@@ -304823,5 +304823,1019 @@
     "parkingInfo": "마산종합운동장 주차장 이용 가능",
     "etcInfo": "유아풀 12mX8m (수심 0.8m) / 대관 가능",
     "updatedAt": "2026-11-17T19:48:00.000Z"
+  },
+  {
+    "id": "pool-jasu-100",
+    "name": "서석면권역국민체육센터",
+    "shortName": "서석면권역국민체육센터",
+    "address": "강원 홍천군 서석면 동학길 10",
+    "addressDetail": "",
+    "city": "홍천군",
+    "district": "",
+    "phone": "안내데스크 문의",
+    "lat": 37.71655,
+    "lng": 128.18187,
+    "laneLength": 25,
+    "laneCount": 6,
+    "depth": "1.2m ~ 1.4m",
+    "breakRule": "50_10",
+    "weeklySchedule": {
+      "0": {
+        "isOpen": false,
+        "sessions": [],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "1": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "2": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "3": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "4": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "5": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "6": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "09:00",
+            "end": "17:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "holidaySchedule": {
+      "isOpen": false,
+      "sessions": [],
+      "hourlySlots": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "closedDaysDescription": "매월 정기 휴관일 및 공휴일 일정 확인 필요",
+    "closedRules": [],
+    "fee": {
+      "standard": {
+        "adult": 3000,
+        "teen": 2400,
+        "child": 1800
+      }
+    },
+    "features": {
+      "hasKidPool": false,
+      "hasWarmRoom": false,
+      "hasWalkingLane": true,
+      "kickboardAllowed": false,
+      "flippersAllowed": false,
+      "parking": {
+        "available": true,
+        "info": "체육시설 부설 주차장 이용 가능"
+      },
+      "showerLevel": "상",
+      "waterQualityLevel": "상",
+      "notes": "자유수영 전 시설 운영시간 확인 권장"
+    },
+    "review": {
+      "summary": "자유수영 이용 후기 등록 수영장",
+      "rating": 4.5,
+      "lastUpdated": "2026-10-20",
+      "cafePostUrl": "https://cafe.naver.com/everyswim/4303",
+      "tags": [
+        "25m레인",
+        "일요일휴관",
+        "일반풀"
+      ]
+    },
+    "links": [
+      {
+        "title": "전국자유수영 카페 후기",
+        "url": "https://cafe.naver.com/everyswim/4303"
+      }
+    ]
+  },
+  {
+    "id": "pool-jasu-101",
+    "name": "서울어울림체육센터",
+    "shortName": "서울어울림체육센터",
+    "address": "서울 노원구 동일로 1686 서울어울림체육센터",
+    "addressDetail": "",
+    "city": "노원구",
+    "district": "",
+    "phone": "안내데스크 문의",
+    "lat": 37.6792383,
+    "lng": 127.0558125,
+    "laneLength": 25,
+    "laneCount": 6,
+    "depth": "1.2m ~ 1.4m",
+    "breakRule": "50_10",
+    "weeklySchedule": {
+      "0": {
+        "isOpen": false,
+        "sessions": [],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "1": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "2": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "3": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "4": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "5": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "6": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "09:00",
+            "end": "17:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "holidaySchedule": {
+      "isOpen": false,
+      "sessions": [],
+      "hourlySlots": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "closedDaysDescription": "매월 정기 휴관일 및 공휴일 일정 확인 필요",
+    "closedRules": [],
+    "fee": {
+      "standard": {
+        "adult": 4800,
+        "teen": 3800,
+        "child": 2900
+      }
+    },
+    "features": {
+      "hasKidPool": false,
+      "hasWarmRoom": false,
+      "hasWalkingLane": true,
+      "kickboardAllowed": false,
+      "flippersAllowed": false,
+      "parking": {
+        "available": true,
+        "info": "체육시설 부설 주차장 이용 가능"
+      },
+      "showerLevel": "상",
+      "waterQualityLevel": "상",
+      "notes": "자유수영 전 시설 운영시간 확인 권장"
+    },
+    "review": {
+      "summary": "자유수영 이용 후기 등록 수영장",
+      "rating": 4.5,
+      "lastUpdated": "2026-10-20",
+      "cafePostUrl": "https://cafe.naver.com/everyswim/4356",
+      "tags": [
+        "25m레인",
+        "일요일휴관",
+        "일반풀"
+      ]
+    },
+    "links": [
+      {
+        "title": "전국자유수영 카페 후기",
+        "url": "https://cafe.naver.com/everyswim/4356"
+      }
+    ]
+  },
+  {
+    "id": "pool-jasu-102",
+    "name": "에코체육센터",
+    "shortName": "에코체육센터",
+    "address": "전북 전주시 덕진구 세병로 31",
+    "addressDetail": "",
+    "city": "전주시",
+    "district": "",
+    "phone": "안내데스크 문의",
+    "lat": 35.875022,
+    "lng": 127.130569,
+    "laneLength": 25,
+    "laneCount": 6,
+    "depth": "1.2m ~ 1.4m",
+    "breakRule": "50_10",
+    "weeklySchedule": {
+      "0": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "09:00",
+            "end": "17:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "1": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "2": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "3": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "4": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "5": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "06:00",
+            "end": "21:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "6": {
+        "isOpen": true,
+        "sessions": [
+          {
+            "partName": "자유수영",
+            "start": "09:00",
+            "end": "17:50"
+          }
+        ],
+        "hourlySlots": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "holidaySchedule": {
+      "isOpen": true,
+      "sessions": [
+        {
+          "partName": "자유수영",
+          "start": "09:00",
+          "end": "17:50"
+        }
+      ],
+      "hourlySlots": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "closedDaysDescription": "매월 정기 휴관일 및 공휴일 일정 확인 필요",
+    "closedRules": [],
+    "fee": {
+      "standard": {
+        "adult": 3000,
+        "teen": 2400,
+        "child": 1800
+      }
+    },
+    "features": {
+      "hasKidPool": false,
+      "hasWarmRoom": false,
+      "hasWalkingLane": true,
+      "kickboardAllowed": false,
+      "flippersAllowed": false,
+      "parking": {
+        "available": true,
+        "info": "체육시설 부설 주차장 이용 가능"
+      },
+      "showerLevel": "상",
+      "waterQualityLevel": "상",
+      "notes": "자유수영 전 시설 운영시간 확인 권장"
+    },
+    "review": {
+      "summary": "자유수영 이용 후기 등록 수영장",
+      "rating": 4.5,
+      "lastUpdated": "2026-10-20",
+      "cafePostUrl": "https://cafe.naver.com/everyswim/4362",
+      "tags": [
+        "25m레인",
+        "일요일운영",
+        "일반풀"
+      ]
+    },
+    "links": [
+      {
+        "title": "전국자유수영 카페 후기",
+        "url": "https://cafe.naver.com/everyswim/4362"
+      }
+    ]
   }
 ]

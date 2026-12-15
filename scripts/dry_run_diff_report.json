@@ -1,16 +1,8 @@
 {
-  "checkedAt": "2026-11-17T10:44:26.582Z",
-  "liveDbPoolsCount": 895,
+  "checkedAt": "2026-12-15T02:53:22.971Z",
+  "liveDbPoolsCount": 899,
   "crawledPoolsCount": 898,
   "newPoolsInCrawler": [
-    {
-      "rawName": "남원국민체육센터",
-      "cleanName": "남원국민체육센터",
-      "address": "",
-      "fee": 0,
-      "laneLength": 25,
-      "url": "https://cafe.naver.com/everyswim/463"
-    },
     {
       "rawName": "강릉아이스아레나수영장",
       "cleanName": "강릉아이스아레나수영장",
@@ -18,25 +10,15 @@
       "fee": 0,
       "laneLength": 50,
       "url": "https://cafe.naver.com/everyswim/811"
-    },
-    {
-      "rawName": "홍천국민체육센터",
-      "cleanName": "홍천국민체육센터",
-      "address": "",
-      "fee": 0,
-      "laneLength": 25,
-      "url": "https://cafe.naver.com/everyswim/742"
-    },
-    {
-      "rawName": "마산실내체육관",
-      "cleanName": "마산실내체육관",
-      "address": "",
-      "fee": 0,
-      "laneLength": 25,
-      "url": "https://cafe.naver.com/everyswim/790"
     }
   ],
   "missingPoolsInCrawler": [
+    {
+      "id": "pool-gangneung-arena-50m",
+      "name": "강릉아이스아레나 수영장",
+      "city": "강릉시",
+      "address": "강원특별자치도 강릉시 수리골길 102"
+    },
     {
       "id": "pool-670",
       "name": "고성국민체육센터",
@@ -44,10 +26,10 @@
       "address": "경상남도 고성군 고성읍 송학고분로 193"
     },
     {
-      "id": "pool-753",
+      "id": "pool-712",
       "name": "남구국민체육센터",
       "city": "남구",
-      "address": "부산광역시 남구 백운포로 110"
+      "address": "울산광역시 남구 여천로 38"
     },
     {
       "id": "hwaseong-dongtan-central-25m",
@@ -62,16 +44,16 @@
       "address": "대구 달서구 학산로 130"
     },
     {
-      "id": "pool-748",
-      "name": "올림픽기념국민생활관",
-      "city": "해운대구",
-      "address": "부산 해운대구 APEC로 68"
-    },
-    {
       "id": "pool-283",
       "name": "올림픽기념국민생활관",
       "city": "남동구",
       "address": "인천 남동구 구월로 251"
+    },
+    {
+      "id": "pool-748",
+      "name": "올림픽기념국민생활관",
+      "city": "해운대구",
+      "address": "부산 해운대구 APEC로 68"
     },
     {
       "id": "pool-326",
@@ -2761,6 +2743,13 @@
       "crawler": "1"
     },
     {
+      "poolId": "pool-namwon-sports-25m",
+      "name": "남원국민체육센터",
+      "field": "평일",
+      "currentDb": "06:00~12:00 / 13:00~20:00",
+      "crawler": "1"
+    },
+    {
       "poolId": "pool-539",
       "name": "광주학생교육문화회관",
       "field": "평일",
@@ -3531,6 +3520,13 @@
       "crawler": "1"
     },
     {
+      "poolId": "pool-hongcheon-sports-25m",
+      "name": "홍천국민체육센터",
+      "field": "평일",
+      "currentDb": "06:00~21:00 (월요일 휴관)",
+      "crawler": "1"
+    },
+    {
       "poolId": "pool-668",
       "name": "함안군국민체육센터",
       "field": "평일",
@@ -3780,6 +3776,13 @@
       "name": "창원올림픽기념관",
       "field": "평일",
       "currentDb": "06:00 ~ 21:50",
+      "crawler": "1"
+    },
+    {
+      "poolId": "pool-masan-gym-25m",
+      "name": "마산실내체육관",
+      "field": "평일",
+      "currentDb": "06:00~20:00",
       "crawler": "1"
     },
     {
@@ -5541,18 +5544,6 @@
     }
   ],
   "laneLengthDifferences": [
-    {
-      "poolId": "pool-145",
-      "name": "스포츠아일랜드",
-      "currentDbLane": 25,
-      "crawlerLane": 50
-    },
-    {
-      "poolId": "pool-300",
-      "name": "시흥어울림국민체육센터",
-      "currentDbLane": 25,
-      "crawlerLane": 50
-    },
     {
       "poolId": "pool-396",
       "name": "고양어울림누리수영장",
